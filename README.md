@@ -14,11 +14,11 @@ It runs on a laptop for small clusters and as batch jobs on a cluster for large 
 
 ## Model
 
-On a lattice with sites $\mathbf r$ and directions $\mathcal D$ ($\{\mathbf e_x\}$ in 1D, $\{\mathbf e_x,\mathbf e_y\}$ in 2D):
+On a lattice with sites $\mathbf r$ and directions $\mathcal D$ ($\lbrace\mathbf e_x\rbrace$ in 1D, $\lbrace\mathbf e_x,\mathbf e_y\rbrace$ in 2D):
 
 $$
 \hat H=-J\sum_{\mathbf r}\sum_{\boldsymbol\delta\in\mathcal D}
-\left(\hat b^\dagger_{\mathbf r-\boldsymbol\delta}\,\hat b_{\mathbf r}^{2}\,\hat b^\dagger_{\mathbf r+\boldsymbol\delta}+\mathrm{H.c.}\right)
+\left(\hat b^\dagger_{\mathbf r-\boldsymbol\delta}\thinspace\hat b_{\mathbf r}^{2}\thinspace\hat b^\dagger_{\mathbf r+\boldsymbol\delta}+\mathrm{H.c.}\right)
 +\frac U2\sum_{\mathbf r}\hat n_{\mathbf r}(\hat n_{\mathbf r}-1)-\mu\sum_{\mathbf r}\hat n_{\mathbf r},
 $$
 
@@ -170,7 +170,7 @@ Rules:
 - **Ranges** include both ends and are rounded to 12 decimals.
 - **Relative paths** are taken from the folder of the configuration file.
 - **Mistakes:** unknown or repeated keys are errors, and a misspelled key gets a suggestion.
-- **Dipole window:** the labels are $p_x=\sum_{x,y}(L_x-1-2x)\,n_{x,y}$ and $p_y=\sum_{x,y}(L_y-1-2y)\,n_{x,y}$.
+- **Dipole window:** the labels are $p_x=\sum_{x,y}(L_x-1-2x)\thinspace n_{x,y}$ and $p_y=\sum_{x,y}(L_y-1-2y)\thinspace n_{x,y}$.
 
 The full description is at the top of [src/dcgmf/config.py](src/dcgmf/config.py).
 
@@ -198,7 +198,7 @@ Each run record holds the following fields. Arrays are indexed as given; `chi_x[
 | `E0`, `E_const`, `E_total`, `E_total_per_site` | Energies at $\mu=0$ |
 | `density[y][x]`, `chi_x[y][m]`, `chi_y[x][m]` | Site densities and bond fields |
 | `chi_x_mean_abs`, `chi_y_mean_abs`, `chi_mean_abs` | Mean of $\lvert\chi\rvert$ over the $x$ bonds, the $y$ bonds and all bonds ($\bar\chi$) |
-| `px_mean`, `px_var`, `py_mean`, `py_var` | Mean and variance of the dipole labels $p_x$, $p_y$. With $P=\sum_x x\,n_x$ at fixed $N$, $p_x=(L_x-1)N-2P$, so $\langle P^2\rangle-\langle P\rangle^2$ is `px_var`/4 |
+| `px_mean`, `px_var`, `py_mean`, `py_var` | Mean and variance of the dipole labels $p_x$, $p_y$. With $P=\sum_x x\thinspace n_x$ at fixed $N$, $p_x=(L_x-1)N-2P$, so $\langle P^2\rangle-\langle P\rangle^2$ is `px_var`/4 |
 | `px_row_mean[y]`, `px_row_var[y]`, `py_column_mean[x]`, `py_column_var[x]` | The same for each row and each column |
 | `onsite_var[y][x]`, `onsite_var_mean` | $\langle n^2\rangle-\langle n\rangle^2$ at each site, and its average |
 | `degeneracy`, `degenerate_states` | Number of degenerate ground states, and the fields, density and on-site variance of each |
@@ -210,20 +210,20 @@ Values that do not exist, and NaN, are written as `null`. Numbers keep all 17 si
 | Table | One line per | Main columns |
 |---|---|---|
 | `sectors.dat` | $(J,N)$ | $E_N$, $\bar\chi$, degeneracy, iterations, basis dimension |
-| `phase_diagram.dat` | $(J,\mu)$ | $N_{\rm best}$, filling, $\bar\chi$, $\Omega$, $\langle p\rangle$, $\mathrm{Var}\,p$, on-site variance, compressibility, plateau edges, charge gap $E_{N+1}+E_{N-1}-2E_N$ of $N_{\rm best}$ |
+| `phase_diagram.dat` | $(J,\mu)$ | $N_{\rm best}$, filling, $\bar\chi$, $\Omega$, $\langle p\rangle$, $\mathrm{Var}\thinspace p$, on-site variance, compressibility, plateau edges, charge gap $E_{N+1}+E_{N-1}-2E_N$ of $N_{\rm best}$ |
 | `profiles.dat` | site, for each $(J,\mu)$ | density, on-site variance, $\chi_x$ and $\chi_y$ of the bonds starting at the site |
 | `chi_onset.dat` | $\mu$ | the $J$ interval in which $\bar\chi$ first rises above a threshold (default $10^{-6}$) |
 | `gaps.dat` (`gaps` mode) | $J$ | $\Delta_c$ at $P=0$, $\mu_c^\pm$, $\Delta_c$ with $P$ relaxed and its $\mu^\pm$, $E(N,0)$ |
 
 Blocks of constant $J$ are separated by blank lines.
 
-**Compressibility.** At one $J$, the selected sector $N^*$ stays selected on a plateau $\mu_-<\mu<\mu_+$. Two forms are written:
-- **Window form:** $\kappa=[N(\mu^*+\delta\mu)-N(\mu^*-\delta\mu)]/(2N_s\,\delta\mu)$, with $\delta\mu$ grown until $N$ changes on both sides of $\mu^*$.
+**Compressibility.** At one $J$, the selected sector $N^\ast$ stays selected on a plateau $\mu_-<\mu<\mu_+$. Two forms are written:
+- **Window form:** $\kappa=[N(\mu^\ast+\delta\mu)-N(\mu^\ast-\delta\mu)]/(2N_s\thinspace\delta\mu)$, with $\delta\mu$ grown until $N$ changes on both sides of $\mu^\ast$.
 - **Plateau form:** $\kappa_{\rm plateau}=(N_{\rm above}-N_{\rm below})/(2N_s(\mu_+-\mu_-))$, which is $1/(N_s(\mu_+-\mu_-))$ when both neighbouring steps change $N$ by one.
 
 With equally spaced steps, the window form equals the plateau form at an edge of the plateau and twice it at the middle. Values that would need sectors outside the computed $N$ range are left empty.
 
-**Dipole moment of a row.** $P_x^{(r)}=\sum_x(L_x-1-2x)\,n_{x,r}=2\sum_{i=1}^{L_x}(L_x-i)(n_{i,r}-\bar n_r)$. The row values add up to $p_x$. Every term inside the cluster conserves $p_x$, so $\mathrm{Var}\,p_x=0$ when all fields vanish.
+**Dipole moment of a row.** $P_x^{(r)}=\sum_x(L_x-1-2x)\thinspace n_{x,r}=2\sum_{i=1}^{L_x}(L_x-i)(n_{i,r}-\bar n_r)$. The row values add up to $p_x$. Every term inside the cluster conserves $p_x$, so $\mathrm{Var}\thinspace p_x=0$ when all fields vanish.
 
 ## Performance
 
