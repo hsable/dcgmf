@@ -1,0 +1,12 @@
+{
+  "mode": "fixed_N",
+  "cluster": {"Lx": 3, "Ly": 3},
+  "nmax": 4,
+  "N": 18,
+  "J": [0.05, 0.1, 0.2],
+  "output": "benchmark_3x3_N18.jsonl",
+  "notes": [
+    "Performance benchmark: 3x3 cluster, nmax = 4, N = 18, no window (180,325 states).",
+    "Three values of J, each from the three default initial fields: 9 self-consistent runs."
+  ]
+}

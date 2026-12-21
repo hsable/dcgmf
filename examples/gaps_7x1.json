@@ -1,0 +1,12 @@
+{
+  "mode": "gaps",
+  "cluster": {"Lx": 7, "Ly": 1},
+  "nmax": 4,
+  "filling": 2,
+  "J": {"start": 0.0, "stop": 0.15, "step": 0.005},
+  "output": "gaps_7x1.jsonl",
+  "notes": [
+    "Charge gaps at filling 2 on 7 sites, with the fields switched off.",
+    "An odd number of sites, so the charge gap at P = 0 exists. Run other sizes as separate jobs."
+  ]
+}

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dcgmf"
+version = "0.1.0"
+description = "Cluster Gutzwiller mean-field theory for the dipole-conserving Bose-Hubbard model"
+requires-python = ">=3.9"
+dependencies = ["numpy", "scipy"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+# The command "dcgmf", created by "pip install". It calls dcgmf.cli.main.
+[project.scripts]
+dcgmf = "dcgmf.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
