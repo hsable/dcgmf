@@ -266,6 +266,16 @@ The tests cover:
 | `tests/` | The test suite |
 | `examples/` | Example configurations and Slurm scripts |
 
+## Background
+
+The cluster approach in `dcgmf` is inspired by earlier work on the cluster Gutzwiller mean-field method for the Bose-Hubbard model and related models [1–3]. Readers new to the method may refer to these works for its application to lattice models.
+
+The present implementation, however, is formulated for the dipole-conserving Bose-Hubbard model. The cluster couples to its surroundings through self-consistent bond fields of the correlated hop. With these fields, the cluster Hamiltonian conserves the particle number, so the problem splits into separate particle-number sectors that are solved on their own, as described under [Method](#method). `dcgmf` uses this conservation throughout: it keeps the basis small, and each sector is computed once and then compared at every chemical potential.
+
+1. R. Bai, S. Bandyopadhyay, S. Pal, K. Suthar, and D. Angom, *Bosonic quantum Hall states in single-layer two-dimensional optical lattices*, Phys. Rev. A **98**, 023606 (2018). https://doi.org/10.1103/PhysRevA.98.023606
+2. S. Bandyopadhyay, H. Sable, D. Gaur, R. Bai, S. Mukerjee, and D. Angom, *Quantum phases of dipolar bosons in a multilayer optical lattice*, Phys. Rev. A **106**, 043301 (2022). https://doi.org/10.1103/PhysRevA.106.043301
+3. D. Gaur, H. Sable, and D. Angom, *Exact diagonalization using hierarchical wave functions and calculation of topological entanglement entropy*, Phys. Rev. A **110**, 043305 (2024). https://doi.org/10.1103/PhysRevA.110.043305
+
 ## Citation
 
 <!-- PLACEHOLDER (authors): the manuscript reference and the Zenodo DOI of the release used. -->
@@ -274,6 +284,4 @@ The tests cover:
 
 ## License
 
-<!-- PLACEHOLDER (authors): choose a license, add a LICENSE file and name it here. -->
-
-*To be added by the authors.* Until a license is added, no license is granted.
+`dcgmf` is released under the MIT License; see [LICENSE](LICENSE).
