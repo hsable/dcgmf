@@ -48,7 +48,7 @@ Keys
 ``scf``
     Settings of the self-consistency loop. Keys left out keep their defaults:
     ``alpha`` 1.0, ``eps_chi`` 1e-8, ``eps_E`` 1e-8, ``t_max`` 10000, ``kappa`` 1.0,
-    ``seed`` 0, ``energy_mode`` ``"new_chi"`` (or ``"input_boundary"``),
+    ``seed`` 0, ``energy_mode`` ``"input_boundary"`` (or ``"new_chi"``),
     ``alternating_window`` 5, ``dense_limit`` 100.
 ``output``
     Results file. Default ``"results.jsonl"``.

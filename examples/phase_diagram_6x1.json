@@ -4,9 +4,11 @@
   "nmax": 4,
   "J": {"start": 0.0, "stop": 0.15, "step": 0.005},
   "mu": {"start": 0.5, "stop": 2.5, "step": 0.01},
+  "scf": {"energy_mode": "input_boundary"},
   "output": "phase_diagram_6x1.jsonl",
   "notes": [
     "Small example: a phase diagram of the 6x1 cluster with every N.",
-    "Small enough for a workstation or one short batch job."
+    "Small enough for a workstation or one short batch job.",
+    "energy_mode input_boundary is the default; it is written out to show where it is set."
   ]
 }

@@ -156,9 +156,9 @@ def test_constant_energy_of_two_rows_by_hand():
     assert value == pytest.approx(0.4 * expected, abs=1e-14)
 
 
-def test_new_chi_is_the_default_energy():
-    assert ScfSettings().energy_mode == ENERGY_NEW_CHI == "new_chi"
-    assert ENERGY_INPUT_BOUNDARY == "input_boundary"
+def test_input_boundary_is_the_default_energy():
+    assert ScfSettings().energy_mode == ENERGY_INPUT_BOUNDARY == "input_boundary"
+    assert ENERGY_NEW_CHI == "new_chi"
 
 
 @pytest.mark.parametrize("Lx,Ly,nmax,N,J", [(4, 1, 4, 6, 0.1), (2, 2, 3, 5, 0.1), (3, 2, 3, 7, 0.2)])

@@ -59,7 +59,7 @@ def test_inputs_record_every_value_and_can_be_written_as_json(tmp_path):
     assert inputs["J_values"] == [0.0, 0.05, 0.1]
     assert inputs["mu_values"] == [1.0]
     assert inputs["N_values"] == list(range(13))
-    assert inputs["scf"]["energy_mode"] == "new_chi"
+    assert inputs["scf"]["energy_mode"] == "input_boundary"
     assert inputs["window"] == {"px_min": None, "px_max": None, "py_min": None, "py_max": None}
 
 

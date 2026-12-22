@@ -44,7 +44,7 @@ Every sector is run from several initial fields (default 0.05, 0.3 and 1.0). The
 Three rules settle cases that the iteration alone leaves open:
 - **Degenerate ground states.** The cluster Hamiltonian is split into blocks that it does not connect. One lowest state is kept from each block that reaches the lowest energy, and the reported values are their equal-weight average. Each degenerate state is also reported on its own.
 - **Alternating runs.** A run whose fields repeat every two iterations, with a settled energy, counts as converged and is marked as alternating.
-- **Constant energy.** By default $E_{\rm const}$ is evaluated with the output fields of each iteration (`energy_mode: "new_chi"`). The option `"input_boundary"` takes the boundary fields from the input fields instead. Both give the same value for a run that converged normally.
+- **Constant energy.** By default $E_{\rm const}$ takes the boundary fields from the input fields of each iteration and the bond values from the output fields (`energy_mode: "input_boundary"`). The option `"new_chi"` takes both from the output fields. Both give the same value for a run that converged normally. For an alternating run, `"new_chi"` gives a lower energy, so $E_N$ jumps where a sector stops alternating as $J$ changes; `"input_boundary"` has no such jump.
 
 The basis can be restricted further with an optional dipole window, as described under "Configuration file".
 
@@ -73,6 +73,7 @@ A calculation is described by a JSON configuration file. A small phase diagram o
   "nmax": 4,
   "J":  {"start": 0.0, "stop": 0.15, "step": 0.005},
   "mu": {"start": 0.5, "stop": 2.5,  "step": 0.01},
+  "scf": {"energy_mode": "input_boundary"},
   "output": "phase_diagram_6x1.jsonl"
 }
 ```
@@ -160,7 +161,7 @@ Each cluster size is a separate calculation; a finite-size study runs one config
 | `filling` | in `gaps` mode only | bosons per site, from 1 to `nmax - 1` | |
 | `window` | no | dipole window `{"px_min", "px_max", "py_min", "py_max"}` | none |
 | `initial_fields` | no | list of numbers, or of pairs `[x, y]` | `[0.05, 0.3, 1.0]` |
-| `scf` | no | `alpha` (mixing), `eps_chi`, `eps_E`, `t_max`, `kappa`, `seed`, `energy_mode`, `alternating_window`, `dense_limit` | 1, 1e-8, 1e-8, 10000, 1, 0, `"new_chi"`, 5, 100 |
+| `scf` | no | `alpha` (mixing), `eps_chi`, `eps_E`, `t_max`, `kappa`, `seed`, `energy_mode`, `alternating_window`, `dense_limit` | 1, 1e-8, 1e-8, 10000, 1, 0, `"input_boundary"`, 5, 100 |
 | `output` | no | results file | `results.jsonl` |
 | `log` | no | run log | the results file with `.log` |
 | `notes` | no | text, or a list of lines, copied into the results | |

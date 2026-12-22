@@ -25,8 +25,10 @@ The constant energy has two selectable definitions, chosen by ``ScfSettings.ener
 ``"input_boundary"``  The input fields of the iteration  The output fields of the iteration
 =================  ====================================  ==================================
 
-The default is ``"new_chi"``. Both definitions agree for a normally converged run,
-because its input and output fields are equal. They differ for alternating runs.
+The default is ``"input_boundary"``. Both definitions agree for a normally converged run,
+because its input and output fields are equal. They differ for alternating runs:
+``"new_chi"`` gives an alternating run a lower energy, so ``E_N`` jumps where a sector
+stops alternating as ``J`` changes. ``"input_boundary"`` has no such jump.
 
 Progress is written to the logger named ``dcgmf.run``.
 """
@@ -84,7 +86,7 @@ class ScfSettings:
     kappa: float = 1.0  # Prefactor of the constant energy.
     seed: int = 0  # Seed of the random ARPACK start vectors.
     dense_limit: int = DENSE_BLOCK_LIMIT  # Largest block handled by the dense solver.
-    energy_mode: str = ENERGY_NEW_CHI  # Definition of the constant energy.
+    energy_mode: str = ENERGY_INPUT_BOUNDARY  # Definition of the constant energy.
     alternating_window: int = 5  # Consecutive iterations needed to accept an alternating run.
 
     def __post_init__(self) -> None:
