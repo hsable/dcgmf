@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the accompanying paper and this repository."
+title: "dcgmf: cluster Gutzwiller mean-field theory for the dipole-conserving Bose-Hubbard model"
+type: software
+authors:
+  - family-names: Roy
+    given-names: Binayyak
+  - family-names: Sable
+    given-names: Hrushikesh
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/hsable/dcgmf"
+# Add after the first Zenodo release (the concept DOI):
+# doi: 10.5281/zenodo.XXXXXXX
+
+# Add when the preprint is posted on arXiv, then replace with the journal reference:
+# preferred-citation:
+#   type: article
+#   title: "TITLE OF THE PAPER"
+#   authors:
+#     - family-names: FAMILY
+#       given-names: GIVEN
+#   journal: "arXiv"
+#   year: YEAR
+#   identifiers:
+#     - type: doi
+#       value: "10.48550/arXiv.XXXX.XXXXX"
+#     - type: url
+#       value: "https://arxiv.org/abs/XXXX.XXXXX"
