@@ -8,6 +8,10 @@ authors:
     given-names: Binayyak
   - family-names: Sable
     given-names: Hrushikesh
+  - family-names: Tewari
+    given-names: Sumanta
+  - family-names: Scarola
+    given-names: Vito
 version: 0.1.0
 license: MIT
 repository-code: "https://github.com/hsable/dcgmf"
