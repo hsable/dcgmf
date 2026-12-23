@@ -15,8 +15,7 @@ authors:
 version: 0.1.0
 license: MIT
 repository-code: "https://github.com/hsable/dcgmf"
-# Add after the first Zenodo release (the concept DOI):
-# doi: 10.5281/zenodo.XXXXXXX
+doi: 10.5281/zenodo.25578873
 
 # Add when the preprint is posted on arXiv, then replace with the journal reference:
 # preferred-citation:

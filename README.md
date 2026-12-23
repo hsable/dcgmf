@@ -1,5 +1,7 @@
 # dcgmf
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25578873.svg)](https://doi.org/10.5281/zenodo.25578873)
+
 Cluster Gutzwiller mean-field theory for the dipole-conserving Bose-Hubbard model in one and two dimensions.
 
 `dcgmf` treats a finite open cluster exactly and couples it to its surroundings through self-consistent bond fields. It computes:
@@ -9,8 +11,6 @@ Cluster Gutzwiller mean-field theory for the dipole-conserving Bose-Hubbard mode
 - the charge gap of each selected sector, and the charge gap of the cluster at integer filling.
 
 It runs on a laptop for small clusters and as batch jobs on a cluster for large ones.
-
-<!-- PLACEHOLDER (authors): add the Zenodo DOI badge here once the first release is archived. -->
 
 ## Model
 
@@ -280,6 +280,8 @@ The present implementation, however, is formulated for the dipole-conserving Bos
 ## Citation
 
 If you use `dcgmf`, please cite it as given in [CITATION.cff](CITATION.cff), which GitHub also shows under "Cite this repository". A paper describing the method is in preparation, and its reference will be added here.
+
+The software is archived on Zenodo under the DOI [10.5281/zenodo.25578873](https://doi.org/10.5281/zenodo.25578873), which always points to the latest version; the DOI of each individual version is listed there.
 
 ## License
 
