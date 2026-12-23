@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code, please cite the accompanying paper and this repository."
 title: "dcgmf: cluster Gutzwiller mean-field theory for the dipole-conserving Bose-Hubbard model"
 type: software
+abstract: "Python implementation of cluster Gutzwiller mean-field theory for the dipole-conserving Bose-Hubbard model. The cluster couples to its surroundings through self-consistent bond fields of the correlated hop, and each particle-number sector is solved separately."
 authors:
   - family-names: Roy
     given-names: Binayyak

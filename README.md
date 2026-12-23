@@ -279,9 +279,7 @@ The present implementation, however, is formulated for the dipole-conserving Bos
 
 ## Citation
 
-<!-- PLACEHOLDER (authors): the manuscript reference and the Zenodo DOI of the release used. -->
-
-*To be added by the authors.*
+If you use `dcgmf`, please cite it as given in [CITATION.cff](CITATION.cff), which GitHub also shows under "Cite this repository". A paper describing the method is in preparation, and its reference will be added here.
 
 ## License
 
